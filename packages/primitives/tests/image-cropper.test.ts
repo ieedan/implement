@@ -75,6 +75,7 @@ describe("image-cropper", () => {
 			),
 		);
 		const cropper = target.querySelector<HTMLElement>("[data-image-cropper-cropper]")!;
+		// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Only the size is read, so the rest of a DOMRect is left out.
 		cropper.getBoundingClientRect = () => ({ width: 200, height: 200 }) as DOMRect;
 		window.dispatchEvent(new Event("resize"));
 		state!.tempUrl.set("blob:test");
