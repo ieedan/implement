@@ -1,6 +1,7 @@
 import {
 	eslintPages,
 	formishPages,
+	iconifyPages,
 	kitPages,
 	lucidePages,
 	modeWatcherPages,
@@ -126,6 +127,7 @@ const areas = [
 	{ key: "ui", label: "@implementjs/ui", markdown: true, collection: uiPages },
 	{ key: "formish", label: "@implementjs/formish", markdown: true, collection: formishPages },
 	{ key: "lucide", label: "@implementjs/lucide", markdown: true, collection: lucidePages },
+	{ key: "iconify", label: "@implementjs/iconify", markdown: true, collection: iconifyPages },
 	{
 		key: "mode-watcher",
 		label: "@implementjs/mode-watcher",

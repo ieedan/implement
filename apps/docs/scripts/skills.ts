@@ -119,7 +119,10 @@ const catalog: PackageGroup[] = [
 	},
 	{
 		title: "Icons",
-		packages: [{ name: "@implementjs/lucide", collection: "lucide", permalink: "/lucide" }],
+		packages: [
+			{ name: "@implementjs/lucide", collection: "lucide", permalink: "/lucide" },
+			{ name: "@implementjs/iconify", collection: "iconify", permalink: "/iconify" },
+		],
 	},
 	{
 		title: "Tooling",

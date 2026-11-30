@@ -36,6 +36,7 @@ Fetch the package the task needs — its intro links every other page in that do
 ### Icons
 
 - [@implementjs/lucide](https://implementjs.dev/lucide.md) — The full Lucide icon set as implement components.
+- [@implementjs/iconify](https://implementjs.dev/iconify.md) — Any icon from any Iconify set as an implement component, loaded on demand or bundled offline.
 
 ### Tooling
 

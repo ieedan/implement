@@ -73,6 +73,7 @@ npx skills add ieedan/implement
 - `@implementjs/formish` - A port of the formish library for implementjs.
 - `@implementjs/cn` - Merge tailwind classes so the last one wins, signals included.
 - `@implementjs/lucide` - Lucide icons for implementjs.
+- `@implementjs/iconify` - Any icon from any Iconify set for implementjs.
 - `@implementjs/mode-watcher` - A port of [svecosystem/mode-watcher](https://github.com/svecosystem/mode-watcher) for implementjs.
 - `@implementjs/eslint` - Lint rules to catch some common implementjs mistakes.
 - `@implementjs/adapter-node` - Builds a kit app into a standalone Node server.
