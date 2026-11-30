@@ -1,6 +1,6 @@
 {
 	"name": "@implementjs/iconify",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"description": "Iconify icons as implement components. Any icon from any of the 200+ Iconify sets, loaded on demand or bundled offline.",
 	"keywords": [
 		"implement",
