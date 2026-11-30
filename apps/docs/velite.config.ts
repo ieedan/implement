@@ -126,6 +126,20 @@ const lucide = defineCollection({
 		})),
 });
 
+const iconify = defineCollection({
+	name: "IconifyPage",
+	pattern: "iconify/*.md",
+	schema: markdown
+		.extend({
+			section: s.string().max(99),
+			order: s.number().optional(),
+		})
+		.transform((data) => ({
+			...data,
+			...toPermalink(data.slug, "/iconify", "iconify"),
+		})),
+});
+
 const modeWatcher = defineCollection({
 	name: "ModeWatcherPage",
 	pattern: "mode-watcher/*.md",
@@ -207,6 +221,7 @@ export default defineConfig({
 		primitives,
 		ui,
 		lucide,
+		iconify,
 		kit,
 		create,
 		formish,
@@ -266,6 +281,7 @@ export default defineConfig({
 			return a.title.localeCompare(b.title);
 		});
 		data.lucide.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+		data.iconify.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 		data.kit.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 		data.create.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 		data.formish.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));

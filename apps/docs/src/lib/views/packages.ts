@@ -137,6 +137,13 @@ const groups: PackageGroup[] = [
 				docs: { label: "Read the docs", to: "/lucide" },
 				sourceDir: "lucide",
 			},
+			{
+				name: "@implementjs/iconify",
+				description:
+					"Any icon from the 200+ Iconify sets, as one Icon component. Load icons on demand from the Iconify API, or bundle the ones you use for offline use and server rendering.",
+				docs: { label: "Read the docs", to: "/iconify" },
+				sourceDir: "iconify",
+			},
 		],
 	},
 ];

@@ -9,6 +9,7 @@ const PACKAGE_DIRS = [
 	"formish",
 	"mode-watcher",
 	"lucide",
+	"iconify",
 	"vite",
 	"create-implement-app",
 	"eslint",

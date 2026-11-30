@@ -30,6 +30,7 @@ function entries(): string[] {
 		...collect("primitives.json", "Primitives"),
 		...collect("ui.json", "UI"),
 		...collect("lucide.json", "Lucide"),
+		...collect("iconify.json", "Iconify"),
 		...collect("kit.json", "Kit"),
 		...collect("create.json", "Create"),
 		...collect("eslint.json", "ESLint"),
