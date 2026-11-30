@@ -1,5 +1,5 @@
 import dedent from "dedent";
-import { hasAddon, type TemplateContext } from "@/templates/types";
+import { hasAddon, type Addon, type TemplateContext } from "@/templates/types";
 import { call, json, object, property } from "@/utils/format";
 
 /** implement has no docs site of its own yet, everything lives in the monorepo. */
@@ -24,8 +24,14 @@ export const UI_SCRIPT = "ui";
 /**
  * The components the scaffolded app already uses, so a run that installs also ends with them on
  * disk. Everything else is `jsrepo add <name>` away.
+ *
+ * The counter's buttons are always the styled `button`. With mode-watcher the page also opens on
+ * the `theme-selector`, which is what the dark mode toggle is when there are styled components to
+ * build it from.
  */
-export const UI_ITEMS = ["button"];
+export function uiItems(addons: readonly Addon[]): string[] {
+	return ["button", ...(addons.includes("modeWatcher") ? ["theme-selector"] : [])];
+}
 
 /**
  * Where jsrepo reads `@implementjs/ui` from. `--link` points an app at a clone of the implement
@@ -230,6 +236,7 @@ const TAILWIND_BASE: Record<string, string> = {
 	subtitle: "text-sm",
 	code: "rounded px-1.5 py-0.5 font-mono text-xs",
 	counter: "flex items-center gap-4",
+	themeSelector: "fixed top-4 right-4",
 	button:
 		"flex size-9 cursor-pointer items-center justify-center rounded-md border text-lg leading-none",
 	count: "min-w-10 text-center font-mono text-2xl tabular-nums",
@@ -792,6 +799,9 @@ export function counterComponent(
 	const modeWatcher = hasAddon(ctx, "modeWatcher");
 	// the styled Button is the counter's buttons, so the bare element from core is not imported
 	const ui = hasAddon(ctx, "ui");
+	// with styled components the mode toggle is a dropdown, `theme-selector`, rather than the bare
+	// text button the mode module writes without them
+	const themeSelector = ui && modeWatcher;
 
 	const coreImports = [
 		"A",
@@ -813,8 +823,15 @@ export function counterComponent(
 			`import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@implementjs/primitives";`,
 		);
 	}
-	if (ui) lines.push(`import { Button } from ${JSON.stringify(uiImport)};`);
-	if (modeWatcher) lines.push(`import { ModeToggle } from ${JSON.stringify(modeImport)};`);
+	if (ui) lines.push(`import { Button } from ${JSON.stringify(`${uiImport}/button`)};`);
+	if (themeSelector) {
+		lines.push(
+			`import { ThemeSelector } from ${JSON.stringify(`${uiImport}/theme-selector`)};`,
+			`import { mode } from ${JSON.stringify(modeImport)};`,
+		);
+	} else if (modeWatcher) {
+		lines.push(`import { ModeToggle } from ${JSON.stringify(modeImport)};`);
+	}
 	if (forms) lines.push(`import { SignUpForm } from ${JSON.stringify(formImport)};`);
 
 	// the class names live in one object so the components below stay readable
@@ -830,6 +847,7 @@ export function counterComponent(
 		"link",
 	];
 	if (primitives) used.push("trigger", "panel");
+	if (themeSelector) used.push("themeSelector");
 
 	lines.push(
 		``,
@@ -876,7 +894,10 @@ export function counterComponent(
 		`\t\t\tSpan({ class: styles.count }, count),`,
 		...call("Button", buttonProps("Increment"), [label("plus")], 3),
 		`\t\t),`,
-		...(modeWatcher ? [`\t\tModeToggle(),`] : []),
+		...(themeSelector
+			? [`\t\tThemeSelector({ manager: mode, class: styles.themeSelector }),`]
+			: []),
+		...(modeWatcher && !themeSelector ? [`\t\tModeToggle(),`] : []),
 		...(forms ? [`\t\tSignUpForm(),`] : []),
 		`\t\tLinks(),`,
 		`\t);`,
@@ -924,8 +945,20 @@ export function counterComponent(
  * The module the `modeWatcher` addon adds: the manager the app shares, and a button that flips it.
  * The manager sits at module scope so any part of the app can import it and change the mode —
  * a mounted `ModeWatcher` is what turns what it holds into a class on `<html>`.
+ *
+ * With the `ui` addon the button is `theme-selector`, which the counter renders from the registry,
+ * so all that is left here is the manager.
  */
 export function modeModule(ctx: TemplateContext): string {
+	if (hasAddon(ctx, "ui")) {
+		return `${[
+			`import { createModeManager } from "@implementjs/mode-watcher";`,
+			``,
+			`/** Module scope, so anything can import it and change the mode. */`,
+			`export const mode = createModeManager();`,
+		].join("\n")}\n`;
+	}
+
 	const c = styles(ctx);
 
 	return `${[

@@ -7,7 +7,7 @@ import { adders as ADDER_REGISTRY, applyAdders } from "@/adders";
 import { type AdderContext, ADDERS, type AdderId } from "@/adders/types";
 import { commonOptions, defaultCommandOptions, parseOptions, tryCommand } from "@/commands/utils";
 import { getTemplate } from "@/templates";
-import { UI_ITEMS, UI_REGISTRY, UI_REGISTRY_DIR, UI_SCRIPT } from "@/templates/shared";
+import { uiItems, UI_REGISTRY, UI_REGISTRY_DIR, UI_SCRIPT } from "@/templates/shared";
 import {
 	ADDON_META,
 	ADDONS,
@@ -350,7 +350,7 @@ export async function runCreate(
 
 	// jsrepo copies the components out of the registry, so it needs its own dependency on disk —
 	// which means this waits on the install the same way the sync above does
-	const components = ui && install ? UI_ITEMS : [];
+	const components = ui && install ? uiItems(addons) : [];
 	if (components.length > 0) {
 		await runCommands({
 			title: `Adding ${components.join(", ")} from ${UI_REGISTRY}`,
@@ -387,7 +387,7 @@ export async function runCreate(
 		packageManager,
 		installed: install,
 		// without an install the components were never fetched, and the counter imports one
-		components: ui && !install ? UI_ITEMS : [],
+		components: ui && !install ? uiItems(addons) : [],
 	});
 
 	return ok({

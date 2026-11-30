@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 /* oxlint-disable typescript/no-unsafe-type-assertion -- Template file map lookups return known scaffold paths. */
 import { LINT_ES_VERSION } from "@/adders/oxlint";
 import { getTemplate, templates } from "@/templates";
+import { uiItems } from "@/templates/shared";
 import { ADDONS, type Addon, TEMPLATES, type TemplateContext } from "@/templates/types";
 
 function ctx(overrides: Partial<TemplateContext> = {}): TemplateContext {
@@ -367,6 +368,37 @@ describe("templates", () => {
 		expect(withUi.get(counterPath)).toContain('variant: "outline",');
 		expect(withUi.get(counterPath)).toContain('size: "icon",');
 		expect(withUi.get(counterPath)).not.toContain("Button,");
+	});
+
+	it.each(TEMPLATES)("%s toggles the mode with a theme-selector dropdown under ui", (id) => {
+		const modePath = id === "kit" ? "src/lib/mode.ts" : "src/mode.ts";
+		const counterPath = id === "kit" ? "src/lib/counter.ts" : "src/counter.ts";
+
+		const files = fileMap(id, ctx({ addons: ["tailwind", "primitives", "ui", "modeWatcher"] }));
+		const counter = files.get(counterPath) ?? "";
+
+		// the counter renders the registry's dropdown, handing it the manager the app shares
+		expect(counter).toContain("components/ui/theme-selector");
+		expect(counter).toContain("ThemeSelector({ manager: mode, class: styles.themeSelector })");
+		expect(counter).not.toContain("ModeToggle");
+		// the text button is gone, so the mode module is just the manager
+		expect(files.get(modePath)).toContain("createModeManager()");
+		expect(files.get(modePath)).not.toContain("toggleMode");
+		expect(files.get(modePath)).not.toContain("ModeToggle");
+
+		// without ui there is nothing to build a dropdown from, so the text button stays
+		const bare = fileMap(id, ctx({ addons: ["tailwind", "modeWatcher"] }));
+		expect(bare.get(counterPath)).toContain("ModeToggle()");
+		expect(bare.get(counterPath)).not.toContain("ThemeSelector");
+		expect(bare.get(modePath)).toContain("mode.toggleMode()");
+	});
+
+	it("installs theme-selector only when the app has a mode to select", () => {
+		expect(uiItems(["tailwind", "primitives", "ui"])).toEqual(["button"]);
+		expect(uiItems(["tailwind", "primitives", "ui", "modeWatcher"])).toEqual([
+			"button",
+			"theme-selector",
+		]);
 	});
 
 	it.each(TEMPLATES)("%s reads a linked registry off disk", (id) => {
