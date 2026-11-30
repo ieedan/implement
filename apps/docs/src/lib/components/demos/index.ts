@@ -17,6 +17,10 @@ import TabsDemo from "./tabs-demo.ts";
 import tabsSource from "./tabs-demo.ts?raw";
 import SwitchDemo from "./switch-demo.ts";
 import switchSource from "./switch-demo.ts?raw";
+import LightSwitchDemo from "./light-switch-demo.ts";
+import lightSwitchSource from "./light-switch-demo.ts?raw";
+import ThemeSelectorDemo from "./theme-selector-demo.ts";
+import themeSelectorSource from "./theme-selector-demo.ts?raw";
 import LinkPreviewDemo from "./link-preview-demo.ts";
 import linkPreviewSource from "./link-preview-demo.ts?raw";
 import MeterDemo from "./meter-demo.ts";
@@ -173,6 +177,8 @@ export const demos: Record<string, Demo> = {
 	collapsible: { source: collapsibleSource, component: CollapsibleDemo },
 	checkbox: { source: checkboxSource, component: CheckboxDemo },
 	switch: { source: switchSource, component: SwitchDemo },
+	"light-switch": { source: lightSwitchSource, component: LightSwitchDemo },
+	"theme-selector": { source: themeSelectorSource, component: ThemeSelectorDemo },
 	tabs: { source: tabsSource, component: TabsDemo },
 	"link-preview": { source: linkPreviewSource, component: LinkPreviewDemo },
 	meter: { source: meterSource, component: MeterDemo },

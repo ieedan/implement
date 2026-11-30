@@ -4763,6 +4763,42 @@ const styledReference: Record<string, ApiPart[]> = {
 		part("ItemHeader", "Div", "A full-width row above the item's content."),
 		part("ItemFooter", "Div", "A full-width row below it."),
 	],
+	"ui-light-switch": [
+		{
+			name: "LightSwitch",
+			element: "Button",
+			description:
+				"A button that flips the page between light and dark. The sun and the moon trade places by the `dark` class on `<html>`. Every other prop is the Button's.",
+			props: [
+				{
+					name: "manager",
+					type: "ModeManager",
+					required: true,
+					description:
+						"The mode manager the app hands to `ModeWatcher`. Clicking calls its `toggleMode`.",
+				},
+				...buttonStyleProps("outline", "icon"),
+			],
+		},
+	],
+	"ui-theme-selector": [
+		{
+			name: "ThemeSelector",
+			element: "Button",
+			description:
+				"A button that opens a menu of Light, Dark and System. The sun and the moon trade places by the `dark` class on `<html>`. Every other prop is the dropdown menu trigger's.",
+			props: [
+				{
+					name: "manager",
+					type: "ModeManager",
+					required: true,
+					description:
+						"The mode manager the app hands to `ModeWatcher`. Light and Dark call its `setMode`; System calls `resetMode`, handing the choice back to the operating system.",
+				},
+				...buttonStyleProps("outline", "icon"),
+			],
+		},
+	],
 	"ui-kbd": [
 		part("Kbd", "Kbd", "One key, for documenting a shortcut."),
 		part("KbdGroup", "Kbd", "A chord or a sequence: several keys read as one shortcut."),
