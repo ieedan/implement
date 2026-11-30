@@ -995,6 +995,54 @@
 			]
 		},
 		{
+			"name": "light-switch",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"button"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "@implementjs/lucide",
+					"version": "~0.0.12"
+				},
+				{
+					"ecosystem": "js",
+					"name": "@implementjs/mode-watcher",
+					"version": "~0.0.12"
+				},
+				{
+					"ecosystem": "js",
+					"name": "@implementjs/cn",
+					"version": "~0.0.2"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "light-switch.ts",
+					"relativePath": "src/lib/components/ui/light-switch.ts",
+					"_imports_": [
+						{
+							"import": "./button",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "button.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
 			"name": "link-preview",
 			"type": "ui",
 			"add": "when-added",
@@ -1678,6 +1726,54 @@
 					"path": "textarea.ts",
 					"relativePath": "src/lib/components/ui/textarea.ts",
 					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
+			"name": "theme-selector",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"dropdown-menu"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "@implementjs/lucide",
+					"version": "~0.0.12"
+				},
+				{
+					"ecosystem": "js",
+					"name": "@implementjs/mode-watcher",
+					"version": "~0.0.12"
+				},
+				{
+					"ecosystem": "js",
+					"name": "@implementjs/cn",
+					"version": "~0.0.2"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "theme-selector.ts",
+					"relativePath": "src/lib/components/ui/theme-selector.ts",
+					"_imports_": [
+						{
+							"import": "./dropdown-menu",
+							"item": "dropdown-menu",
+							"file": {
+								"type": "ui",
+								"path": "dropdown-menu.ts"
+							},
+							"meta": {}
+						}
+					],
 					"registryDependencies": [],
 					"dependencies": [],
 					"devDependencies": []

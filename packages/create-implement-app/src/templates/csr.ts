@@ -291,7 +291,7 @@ function counter(ctx: TemplateContext): string {
 		links,
 		formImport: "./sign-up-form",
 		modeImport: "./mode",
-		uiImport: `./${UI_PATH.slice("src/".length)}/button`,
+		uiImport: `./${UI_PATH.slice("src/".length)}`,
 	});
 }
 
